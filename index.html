@@ -1,0 +1,754 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#08080b">
+<title>DAYOS — Premium</title>
+<style>
+:root{
+ --bg:#08080b;
+ --surface:rgba(255,255,255,.055);
+ --surface2:rgba(255,255,255,.085);
+ --border:rgba(255,255,255,.09);
+ --text:#f5f5f7;
+ --muted:#888895;
+ --accent:#a78bfa;
+ --glow:rgba(167,139,250,.22);
+ --green:#69e6ad;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;
+ min-height:100vh;overflow-x:hidden;
+ padding:0 17px 115px;
+ -webkit-font-smoothing:antialiased;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer;touch-action:manipulation;color:inherit}
+input,textarea{
+ -webkit-appearance:none;appearance:none;
+ color:var(--text);user-select:text;-webkit-user-select:text;
+}
+button:active{transform:scale(.96);opacity:.85}
+button:focus-visible,input:focus-visible,textarea:focus-visible{
+ outline:2px solid var(--accent);outline-offset:3px
+}
+
+/* BACKGROUND */
+.ambient{
+ position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;
+}
+.orb{
+ position:absolute;width:330px;height:330px;border-radius:50%;
+ background:var(--accent);filter:blur(125px);opacity:.15;
+ animation:float 13s ease-in-out infinite alternate;
+}
+.orb.one{top:-180px;right:-100px}
+.orb.two{
+ width:260px;height:260px;bottom:5%;left:-180px;
+ opacity:.10;animation-delay:-5s;
+}
+@keyframes float{
+ from{transform:translate(0,0) scale(.9)}
+ to{transform:translate(70px,90px) scale(1.25)}
+}
+.noise{
+ position:fixed;inset:0;z-index:-1;pointer-events:none;
+ opacity:.025;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+/* HEADER */
+header{
+ max-width:940px;margin:auto;height:76px;
+ display:flex;justify-content:space-between;align-items:center;
+}
+.logo{font-size:22px;font-weight:850;letter-spacing:-1.4px}
+.logo span{color:var(--accent);transition:.4s}
+.live{
+ display:flex;align-items:center;gap:8px;
+ border:1px solid var(--border);border-radius:30px;
+ padding:9px 12px;background:var(--surface);
+ color:var(--muted);font-size:10px;letter-spacing:1px;
+}
+.live i{
+ width:6px;height:6px;border-radius:50%;
+ background:var(--green);box-shadow:0 0 12px var(--green);
+ animation:pulse 2s infinite;
+}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+
+main{max-width:940px;margin:auto}
+.hero{
+ padding:30px 0 30px;
+ animation:appear .8s both;
+}
+.eyebrow{
+ color:var(--muted);font-size:10px;letter-spacing:2.7px;
+ text-transform:uppercase;margin-bottom:17px;
+}
+h1{
+ font-size:clamp(43px,10vw,75px);
+ line-height:.99;letter-spacing:-4px;
+ font-weight:780;margin:0;
+}
+h1 span{
+ background:linear-gradient(110deg,var(--accent),#fff 65%,var(--accent));
+ background-size:200% auto;
+ color:transparent;background-clip:text;
+ -webkit-background-clip:text;
+ animation:shine 7s linear infinite;
+}
+@keyframes shine{to{background-position:200% center}}
+.hero-sub{
+ color:var(--muted);font-size:13px;margin-top:19px;
+ line-height:1.6;
+}
+.hero-bottom{
+ display:flex;align-items:center;gap:8px;margin-top:23px;
+ font-size:10px;color:var(--muted);
+}
+.hero-bottom span{color:var(--green)}
+.line{
+ height:1px;width:35px;background:var(--border);
+}
+
+/* GRID AND CARDS */
+.grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+.card{
+ position:relative;overflow:hidden;
+ background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+ border:1px solid var(--border);
+ border-radius:25px;padding:19px;
+ backdrop-filter:blur(25px);
+ -webkit-backdrop-filter:blur(25px);
+ box-shadow:0 10px 35px rgba(0,0,0,.12);
+ min-width:0;
+ transition:transform .35s cubic-bezier(.2,.8,.2,1),
+ border-color .35s,background .35s;
+ animation:cardIn .7s both;
+}
+.card:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(130deg,rgba(255,255,255,.07),transparent 40%);
+ opacity:.7;
+}
+.card:active{transform:scale(.985)}
+.wide{grid-column:span 2}
+@keyframes cardIn{
+ from{opacity:0;transform:translateY(22px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.card:nth-child(2){animation-delay:.06s}
+.card:nth-child(3){animation-delay:.12s}
+.card:nth-child(4){animation-delay:.18s}
+.card:nth-child(5){animation-delay:.24s}
+.card:nth-child(6){animation-delay:.3s}
+.card:nth-child(7){animation-delay:.36s}
+.card:nth-child(8){animation-delay:.42s}
+.card:nth-child(9){animation-delay:.48s}
+
+.card-head{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:19px;
+ position:relative;
+}
+.card-title{font-size:12px;font-weight:650;letter-spacing:.1px}
+.icon{
+ width:33px;height:33px;border-radius:12px;
+ display:grid;place-items:center;
+ background:rgba(255,255,255,.07);
+ border:1px solid var(--border);
+ font-size:15px;
+}
+.section-label{
+ font-size:10px;color:var(--muted);
+ letter-spacing:1px;text-transform:uppercase;
+}
+
+/* CLOCK */
+.clock{
+ font-size:clamp(34px,8vw,49px);font-weight:680;
+ letter-spacing:-3px;font-variant-numeric:tabular-nums;
+}
+.date{font-size:11px;color:var(--muted);margin-top:7px}
+.clock-dot{color:var(--accent);animation:blink 1.5s infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* MOOD */
+.mood-emoji{
+ font-size:39px;display:inline-block;margin:5px 0 10px;
+ animation:bob 3s ease-in-out infinite;
+}
+@keyframes bob{50%{transform:translateY(-6px) rotate(5deg)}}
+.muted{font-size:11px;color:var(--muted);line-height:1.5}
+
+/* BUTTONS */
+.btn{
+ border:1px solid var(--border);
+ border-radius:13px;padding:11px 15px;
+ font-size:11px;font-weight:650;
+ background:var(--surface2);
+ transition:.2s;
+}
+.btn.primary{
+ background:var(--accent);color:#101014;
+ border-color:transparent;
+ box-shadow:0 5px 22px var(--glow);
+}
+.btn.full{width:100%;margin-top:13px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+
+/* TASKS */
+.task-input{display:flex;gap:8px;margin-bottom:13px}
+.field{
+ display:block;width:100%;min-width:0;
+ background:rgba(255,255,255,.055);
+ border:1px solid var(--border);border-radius:13px;
+ padding:14px;color:var(--text);font-size:13px;
+ outline:none;transition:border-color .25s;
+}
+.field:focus{border-color:var(--accent)}
+.task-input .field{flex:1}
+.task{
+ display:flex;align-items:center;gap:10px;
+ padding:12px 0;border-bottom:1px solid var(--border);
+ font-size:12px;animation:appear .3s both;
+}
+.task-check{width:18px;height:18px;accent-color:var(--accent)}
+.task.done span{text-decoration:line-through;color:var(--muted)}
+.task span{overflow-wrap:anywhere}
+.delete{
+ margin-left:auto;background:none;border:0;
+ color:var(--muted);font-size:19px;padding:3px 7px;
+}
+
+/* PROGRESS */
+.progress{
+ height:4px;background:rgba(255,255,255,.09);
+ border-radius:10px;overflow:hidden;margin:14px 0;
+}
+.progress div{
+ height:100%;width:0;background:var(--accent);
+ border-radius:10px;transition:width .5s ease;
+ box-shadow:0 0 12px var(--accent);
+}
+
+/* TIMER */
+.timer{
+ font-size:clamp(43px,10vw,57px);
+ font-weight:750;letter-spacing:-3px;
+ text-align:center;margin:10px 0;
+ font-variant-numeric:tabular-nums;
+}
+.timer-status{text-align:center;margin-top:12px}
+.timer-ring{
+ width:160px;height:160px;margin:10px auto 18px;
+ border-radius:50%;display:grid;place-items:center;
+ background:conic-gradient(var(--accent) 0deg,rgba(255,255,255,.07) 0deg);
+ position:relative;
+}
+.timer-ring:before{
+ content:"";position:absolute;inset:7px;
+ background:#15151c;border-radius:50%;
+ border:1px solid var(--border);
+}
+.timer-inner{position:relative;z-index:1}
+
+/* NOTES */
+textarea.field{
+ min-height:130px;resize:vertical;line-height:1.6;
+ font-size:13px;
+}
+
+/* FUN */
+.fun-output{
+ font-size:17px;font-weight:650;line-height:1.55;
+ min-height:76px;letter-spacing:-.3px;
+}
+.fun-output.change{animation:pop .35s both}
+@keyframes pop{
+ from{opacity:0;transform:translateY(8px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+/* QUOTE */
+.quote{
+ font-size:20px;font-weight:650;
+ line-height:1.45;letter-spacing:-.5px;
+}
+.quote small{
+ display:block;color:var(--muted);
+ font-size:10px;margin-top:13px;font-weight:400;
+ letter-spacing:1px;
+}
+
+/* COLOR PICKER */
+.colors{display:flex;gap:12px;flex-wrap:wrap;padding:5px 0}
+.color{
+ width:31px;height:31px;border-radius:50%;
+ border:2px solid rgba(255,255,255,.5);
+ position:relative;transition:.25s;
+}
+.color:active{transform:scale(.8)}
+.color.selected{outline:2px solid var(--text);outline-offset:4px}
+.settings-row{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;padding:14px 0;
+ border-bottom:1px solid var(--border);
+ font-size:12px;
+}
+
+/* BATTERY */
+.battery-number{font-size:36px;font-weight:700;letter-spacing:-2px}
+.battery-icon{
+ height:11px;border:1px solid var(--green);
+ border-radius:4px;padding:2px;position:relative;
+}
+.battery-icon:after{
+ content:"";position:absolute;right:-4px;top:3px;
+ width:3px;height:5px;background:var(--green);
+ border-radius:0 2px 2px 0;
+}
+.battery-fill{height:100%;background:var(--green);border-radius:2px}
+
+/* NAV */
+.nav{
+ position:fixed;z-index:100;bottom:12px;left:50%;
+ transform:translateX(-50%);
+ width:calc(100% - 30px);max-width:420px;
+ display:flex;justify-content:space-around;
+ align-items:center;padding:12px 5px;
+ background:rgba(24,24,30,.88);
+ border:1px solid rgba(255,255,255,.12);
+ border-radius:23px;
+ backdrop-filter:blur(30px);
+ -webkit-backdrop-filter:blur(30px);
+ box-shadow:0 10px 35px rgba(0,0,0,.4);
+}
+.nav a{
+ color:var(--muted);text-decoration:none;
+ font-size:9px;text-align:center;
+ min-width:45px;transition:.25s;
+}
+.nav b{display:block;font-size:19px;font-weight:400;margin-bottom:4px}
+.nav a.active{color:var(--accent);transform:translateY(-2px)}
+footer{text-align:center;color:var(--muted);font-size:9px;line-height:2.2;margin:35px 0}
+
+/* TOAST */
+.toast{
+ position:fixed;top:20px;left:50%;
+ transform:translate(-50%,-20px);
+ opacity:0;pointer-events:none;
+ background:rgba(35,35,42,.95);
+ border:1px solid var(--border);
+ border-radius:30px;padding:12px 20px;
+ font-size:12px;z-index:200;
+ backdrop-filter:blur(20px);
+ transition:.35s;
+ white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(min-width:650px){
+ body{padding-left:25px;padding-right:25px}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+ .wide{grid-column:span 2}
+ .hero{padding:55px 0 40px}
+ .card{padding:23px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+
+<body>
+<div class="ambient"><div class="orb one"></div><div class="orb two"></div></div>
+<div class="noise"></div>
+<div class="toast" id="toast">Сохранено</div>
+
+<header>
+ <div class="logo">DAY<span>OS.</span></div>
+ <div class="live"><i></i> ALL SYSTEMS NORMAL</div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="eyebrow" id="greeting">YOUR PERSONAL SPACE</div>
+ <h1>Make your<br><span>day iconic.</span></h1>
+ <p class="hero-sub">Твоя личная система. Твой ритм. Твои правила.</p>
+ <div class="hero-bottom"><span>✦</span><div class="line"></div> PREMIUM EXPERIENCE <div class="line"></div> DAYOS 3.0</div>
+</section>
+
+<div class="grid">
+
+<div class="card">
+ <div class="card-head"><span class="card-title">Local time</span><span class="icon">◷</span></div>
+ <div class="clock" id="clock">00:00</div>
+ <div class="date" id="date">Загрузка...</div>
+</div>
+
+<div class="card">
+ <div class="card-head"><span class="card-title">Daily mood</span><span class="icon">✦</span></div>
+ <div class="mood-emoji" id="moodEmoji">😎</div>
+ <div class="muted" id="moodText">Сегодня ты главный герой.</div>
+ <button class="btn full" onclick="newMood()">Сменить настроение ↗</button>
+</div>
+
+<div class="card">
+ <div class="card-head"><span class="card-title">Device energy</span><span class="icon">▰</span></div>
+ <div class="battery-number" id="battery">100%</div>
+ <div class="muted" id="batteryText">DAYOS энергичен.</div>
+ <div class="progress"><div id="batteryBar" style="width:100%;background:var(--green)"></div></div>
+</div>
+
+<div class="card wide" id="tasks">
+ <div class="card-head"><span class="card-title">Your tasks</span><span class="icon">✓</span></div>
+ <div class="task-input">
+  <input class="field" id="taskInput" placeholder="Добавить задачу..." autocomplete="off">
+  <button class="btn primary" onclick="addTask()">+</button>
+ </div>
+ <div id="taskList"></div>
+ <div class="muted" id="taskCount" style="margin-top:13px">0 задач</div>
+</div>
+
+<div class="card" id="timer">
+ <div class="card-head"><span class="card-title">Deep focus</span><span class="icon">◉</span></div>
+ <div class="timer-ring" id="timerRing">
+  <div class="timer-inner">
+   <div class="timer" id="timerDisplay">25:00</div>
+   <div class="section-label" style="text-align:center">FOCUS SESSION</div>
+  </div>
+ </div>
+ <div class="controls" style="display:flex;justify-content:center;gap:8px">
+  <button class="btn primary" id="timerButton" onclick="toggleTimer()">Начать</button>
+  <button class="btn" onclick="resetTimer()">Сброс</button>
+ </div>
+ <div class="muted timer-status" id="timerStatus">Время сосредоточиться.</div>
+</div>
+
+<div class="card wide" id="notes">
+ <div class="card-head"><span class="card-title">Private notes</span><span class="icon">✎</span></div>
+ <textarea class="field" id="notesInput" placeholder="Твои идеи, мысли и планы..."></textarea>
+ <div class="muted" id="saveStatus" style="margin-top:10px">Автоматическое сохранение включено.</div>
+</div>
+
+<div class="card wide" id="fun">
+ <div class="card-head"><span class="card-title">Random universe</span><span class="icon">🎲</span></div>
+ <div class="fun-output" id="funOutput">В этой вселенной возможно всё. Даже твоя продуктивность.</div>
+ <div class="muted" style="margin-top:8px">Случайные события твоей цифровой жизни.</div>
+ <div class="btn-row">
+  <button class="btn primary" onclick="randomFun()">Мне скучно</button>
+  <button class="btn" onclick="excuse()">Отмазка</button>
+  <button class="btn" onclick="fact()">Факт</button>
+ </div>
+</div>
+
+<div class="card wide">
+ <div class="card-head"><span class="card-title">Mindset</span><span class="icon">✧</span></div>
+ <div class="quote" id="quote">«Не обязательно быть идеальным, чтобы начать.»<small>DAYOS PHILOSOPHY</small></div>
+ <button class="btn" style="margin-top:17px" onclick="newQuote()">Новая мысль ↗</button>
+</div>
+
+<div class="card wide" id="settings">
+ <div class="card-head"><span class="card-title">Personalization</span><span class="icon">⚙</span></div>
+ <div class="settings-row"><span>Accent color</span><span class="muted">Выбери цвет</span></div>
+ <div class="colors" id="colors">
+  <button class="color" style="background:#a78bfa" data-color="#a78bfa" aria-label="Фиолетовый"></button>
+  <button class="color" style="background:#60a5fa" data-color="#60a5fa" aria-label="Синий"></button>
+  <button class="color" style="background:#6ee7b7" data-color="#6ee7b7" aria-label="Зелёный"></button>
+  <button class="color" style="background:#fb7185" data-color="#fb7185" aria-label="Розовый"></button>
+  <button class="color" style="background:#fbbf24" data-color="#fbbf24" aria-label="Золотой"></button>
+  <button class="color" style="background:#f1f5f9" data-color="#f1f5f9" aria-label="Серебряный"></button>
+ </div>
+ <div class="settings-row">
+  <span>Sound effects</span>
+  <button class="btn" id="soundButton" onclick="soundToggle()">OFF</button>
+ </div>
+ <div class="settings-row"><span>Interface</span><span class="muted">OLED Dark</span></div>
+ <div class="settings-row"><span>Edition</span><span style="color:var(--accent)">PREMIUM 3.0</span></div>
+ <button class="btn full" onclick="resetAll()">Сбросить настройки</button>
+</div>
+
+</div>
+<footer>
+ DAYOS PREMIUM<br>
+ DESIGNED FOR YOUR EVERYDAY LIFE<br>
+ © 2026 · VERSION 3.0
+</footer>
+</main>
+
+<nav class="nav">
+ <a class="active" href="#home"><b>⌂</b>Home</a>
+ <a href="#tasks"><b>✓</b>Tasks</a>
+ <a href="#timer"><b>◷</b>Focus</a>
+ <a href="#notes"><b>✎</b>Notes</a>
+ <a href="#settings"><b>⚙</b>Settings</a>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id);
+
+function load(key,fallback){
+ try{
+  const v=localStorage.getItem('dayos_'+key);
+  return v===null?fallback:JSON.parse(v);
+ }catch(e){return fallback}
+}
+function save(key,value){
+ try{localStorage.setItem('dayos_'+key,JSON.stringify(value))}
+ catch(e){toast('Не удалось сохранить')}
+}
+let toastTimer;
+function toast(message){
+ $('toast').textContent=message;
+ $('toast').classList.add('show');
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>$('toast').classList.remove('show'),1900);
+}
+
+/* CLOCK */
+function updateClock(){
+ const d=new Date(),h=d.getHours();
+ $('clock').textContent=d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+ $('date').textContent=d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+ $('greeting').textContent=h<6?'NIGHT MODE':h<12?'GOOD MORNING':h<18?'HAVE A NICE DAY':'GOOD EVENING';
+}
+updateClock();setInterval(updateClock,1000);
+
+/* MOOD */
+const moods=[
+ ['😎','Сегодня ты главный герой.'],
+ ['🧠','Мозг загружен на 100%.'],
+ ['☕','Кофе. Музыка. Спокойствие.'],
+ ['🚀','Режим продуктивности активирован.'],
+ ['🦥','Энергосберегающий режим.'],
+ ['👑','Королевский уровень.'],
+ ['🤨','Что вообще происходит?'],
+ ['🌌','Сегодня твой день.']
+];
+function newMood(){
+ const m=moods[Math.floor(Math.random()*moods.length)];
+ $('moodEmoji').textContent=m[0];
+ $('moodText').textContent=m[1];
+}
+
+/* TASKS */
+let tasks=load('tasks',[]);
+function renderTasks(){
+ const list=$('taskList');
+ list.replaceChildren();
+ tasks.forEach((t,i)=>{
+  const row=document.createElement('div');
+  row.className='task';
+  if(t.done)row.classList.add('done');
+  const check=document.createElement('input');
+  check.type='checkbox';check.className='task-check';check.checked=t.done;
+  check.addEventListener('change',()=>{
+   tasks[i].done=check.checked;saveTasks();
+  });
+  const span=document.createElement('span');
+  span.textContent=t.text;
+  const del=document.createElement('button');
+  del.type='button';del.className='delete';del.textContent='×';
+  del.addEventListener('click',()=>{
+   tasks.splice(i,1);saveTasks();
+  });
+  row.append(check,span,del);
+  list.append(row);
+ });
+ $('taskCount').textContent=tasks.filter(t=>t.done).length+' из '+tasks.length+' выполнено';
+}
+function saveTasks(){save('tasks',tasks);renderTasks()}
+function addTask(){
+ const field=$('taskInput');
+ const text=field.value.trim();
+ if(!text){field.focus();return}
+ tasks.push({text,done:false});
+ field.value='';
+ saveTasks();
+ toast('Задача добавлена ✓');
+}
+$('taskInput').addEventListener('keydown',e=>{
+ if(e.key==='Enter'){e.preventDefault();addTask()}
+});
+renderTasks();
+
+/* NOTES */
+$('notesInput').value=load('notes','');
+$('notesInput').addEventListener('input',()=>{
+ save('notes',$('notesInput').value);
+ $('saveStatus').textContent='✓ Все изменения сохранены';
+});
+
+/* TIMER */
+let seconds=1500,total=1500,interval=null;
+function showTimer(){
+ const m=Math.floor(seconds/60),s=seconds%60;
+ $('timerDisplay').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+ const percent=(total-seconds)/total;
+ $('timerRing').style.background=
+ `conic-gradient(var(--accent) ${percent*360}deg,rgba(255,255,255,.07) 0deg)`;
+}
+function toggleTimer(){
+ if(interval){
+  clearInterval(interval);interval=null;
+  $('timerButton').textContent='Продолжить';
+  $('timerStatus').textContent='Пауза.';
+  return;
+ }
+ $('timerButton').textContent='Пауза';
+ $('timerStatus').textContent='Фокус активен. Не отвлекайся.';
+ interval=setInterval(()=>{
+  seconds--;showTimer();
+  if(seconds<=0){
+   clearInterval(interval);interval=null;
+   seconds=1500;showTimer();
+   $('timerButton').textContent='Начать';
+   $('timerStatus').textContent='Отличная работа. Перерыв!';
+   if(soundOn)beep();
+   toast('🍅 Сессия завершена!');
+  }
+ },1000);
+}
+function resetTimer(){
+ clearInterval(interval);interval=null;
+ seconds=1500;total=1500;showTimer();
+ $('timerButton').textContent='Начать';
+ $('timerStatus').textContent='Время сосредоточиться.';
+}
+showTimer();
+
+/* RANDOM */
+const jokes=[
+ 'Твой телефон знает о тебе больше, чем твой классный руководитель.',
+ 'Ты открыл сайт, чтобы ничего не делать. Теперь делаешь это премиально.',
+ 'Ошибка 404: мотивация не найдена.',
+ 'Система обнаружила слишком много открытых вкладок в твоей голове.',
+ 'Ты не ленивый. Ты в энергосберегающем режиме.',
+ 'У тебя 24 часа. У кота тоже. Но он спит.',
+ 'Если жизнь зависла, попробуй обновить страницу.',
+ 'Твой мозг запросил отпуск. Запрос одобрен.'
+];
+const excuses=[
+ 'Мой внутренний сервер временно недоступен.',
+ 'Это не опоздание, а альтернативное расписание.',
+ 'У меня было техническое обслуживание личности.',
+ 'Я не забыл. Я сохранил это в облако.',
+ 'Произошёл конфликт между планами и реальностью.'
+];
+const facts=[
+ 'У осьминогов три сердца.',
+ 'На Венере сутки длиннее года.',
+ 'Акулы существовали раньше деревьев.',
+ 'Бананы ботанически считаются ягодами.',
+ 'У коал уникальные отпечатки пальцев.',
+ 'У жирафов столько же шейных позвонков, сколько у людей.'
+];
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function output(text){
+ const el=$('funOutput');
+ el.classList.remove('change');
+ void el.offsetWidth;
+ el.textContent=text;
+ el.classList.add('change');
+}
+function randomFun(){output(pick(jokes))}
+function excuse(){output('💬 '+pick(excuses))}
+function fact(){output('🧠 '+pick(facts))}
+
+/* QUOTES */
+const quotes=[
+ '«Не обязательно быть идеальным, чтобы начать.»',
+ '«Маленькие шаги тоже приводят к большим результатам.»',
+ '«Не сравнивай свой первый уровень с чужим сотым.»',
+ '«Делай красиво. Даже если никто не смотрит.»',
+ '«Будущее создаётся привычками сегодняшнего дня.»',
+ '«Твой темп. Твой путь. Твоя история.»'
+];
+function newQuote(){
+ $('quote').innerHTML='';
+ const text=document.createTextNode(pick(quotes));
+ const small=document.createElement('small');
+ small.textContent='DAYOS PHILOSOPHY';
+ $('quote').append(text,small);
+}
+
+/* COLORS */
+const colorButtons=document.querySelectorAll('.color');
+function setColor(color){
+ document.documentElement.style.setProperty('--accent',color);
+ document.documentElement.style.setProperty('--glow',color+'44');
+ save('color',color);
+ colorButtons.forEach(b=>{
+  b.classList.toggle('selected',b.dataset.color===color);
+ });
+ toast('Цвет интерфейса изменён');
+}
+colorButtons.forEach(b=>{
+ b.addEventListener('click',()=>setColor(b.dataset.color));
+});
+const savedColor=load('color','#a78bfa');
+document.documentElement.style.setProperty('--accent',savedColor);
+document.documentElement.style.setProperty('--glow',savedColor+'44');
+colorButtons.forEach(b=>b.classList.toggle('selected',b.dataset.color===savedColor));
+
+/* SOUND */
+let soundOn=false;
+function soundToggle(){
+ soundOn=!soundOn;
+ $('soundButton').textContent=soundOn?'ON':'OFF';
+ toast(soundOn?'Звук включён':'Звук выключен');
+}
+function beep(){
+ try{
+  const ctx=new(window.AudioContext||window.webkitAudioContext)();
+  const osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.connect(gain);gain.connect(ctx.destination);
+  osc.frequency.value=660;gain.gain.value=.1;
+  osc.start();osc.stop(ctx.currentTime+.2);
+ }catch(e){}
+}
+
+/* BATTERY */
+if(navigator.getBattery){
+ navigator.getBattery().then(b=>{
+  function update(){
+   const n=Math.round(b.level*100);
+   $('battery').textContent=n+'%';
+   $('batteryBar').style.width=n+'%';
+   $('batteryText').textContent=b.charging?'Зарядка подключена':n>50?'Энергия на максимуме':n>20?'Всё ещё держимся':'Пора на зарядку';
+  }
+  update();b.addEventListener('levelchange',update);
+  b.addEventListener('chargingchange',update);
+ }).catch(()=>{});
+}
+
+/* NAV */
+document.querySelectorAll('.nav a').forEach(a=>{
+ a.addEventListener('click',()=>{
+  document.querySelectorAll('.nav a').forEach(x=>x.classList.remove('active'));
+  a.classList.add('active');
+ });
+});
+
+/* RESET */
+function resetAll(){
+ if(!confirm('Сбросить задачи, заметки и настройки DAYOS?'))return;
+ ['tasks','notes','color'].forEach(k=>localStorage.removeItem('dayos_'+k));
+ tasks=[];renderTasks();
+ $('notesInput').value='';
+ setColor('#a78bfa');
+ toast('DAYOS сброшен');
+}
+</script>
+</body>
+</html>
